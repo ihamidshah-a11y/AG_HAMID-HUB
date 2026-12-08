@@ -24,15 +24,15 @@ local Teleport   = game:GetService("TeleportService")
 local lp         = Players.LocalPlayer
 
 local CFG = {
-    name = "AG_HAMID HUB", ver = "v1.6 🍭",
+    name = "AG_HAMID HUB", ver = "v1.6 RGB",
     owner = "AG_HAMID", dev = "samrajyah", gang = "AG gang",
-    pink  = Color3.fromRGB(255, 74, 168),
-    cyan  = Color3.fromRGB(86, 232, 255),
-    lilac = Color3.fromRGB(186, 150, 255),
-    base  = Color3.fromRGB(28, 16, 44),
-    panel = Color3.fromRGB(42, 26, 64),
-    btn   = Color3.fromRGB(62, 40, 92),
-    btnHi = Color3.fromRGB(96, 62, 140),
+    pink  = Color3.fromRGB(150, 40, 255),
+    cyan  = Color3.fromRGB(0, 220, 255),
+    lilac = Color3.fromRGB(190, 90, 255),
+    base  = Color3.fromRGB(8, 10, 18),
+    panel = Color3.fromRGB(17, 20, 32),
+    btn   = Color3.fromRGB(24, 28, 44),
+    btnHi = Color3.fromRGB(38, 44, 68),
 }
 
 local INTRO = "script by AG_HAMID x dev @@@@@@ samrajyah he hamara, asan nhi wazood mitana @@@@@ -"
@@ -537,6 +537,46 @@ local launcher = new("ImageButton", {
 }, gui)
 corner(launcher, 23)
 local launcherStroke = stroke(launcher, CFG.pink, 0.15, 2)
+
+--// ---------- RGB neon theme ----------
+local rgbHue = 0
+local function rgbColor(h)
+    return Color3.fromHSV(h % 1, 0.88, 1)
+end
+
+task.spawn(function()
+    while gui.Parent do
+        rgbHue = (rgbHue + 0.004) % 1
+        local col = rgbColor(rgbHue)
+
+        -- Animate every border, including the main window and floating launcher.
+        for _, obj in ipairs(gui:GetDescendants()) do
+            if obj:IsA("UIStroke") then
+                obj.Color = col
+            elseif obj:IsA("TextLabel") and (
+                obj.TextColor3 == CFG.cyan or obj.TextColor3 == CFG.pink
+            ) then
+                obj.TextColor3 = col
+            end
+        end
+
+        -- Keep the header gradient in a shifting RGB spectrum.
+        local headerGradient = head:FindFirstChildOfClass("UIGradient")
+        if headerGradient then
+            local c1 = rgbColor(rgbHue)
+            local c2 = rgbColor(rgbHue + 0.33)
+            local c3 = rgbColor(rgbHue + 0.66)
+            headerGradient.Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, c1),
+                ColorSequenceKeypoint.new(0.5, c2),
+                ColorSequenceKeypoint.new(1, c3),
+            })
+        end
+
+        task.wait(0.04)
+    end
+end)
+
 new("UIPadding", {
     PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6),
     PaddingLeft = UDim.new(0, 6), PaddingRight = UDim.new(0, 6),
