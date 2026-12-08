@@ -24,15 +24,15 @@ local Teleport   = game:GetService("TeleportService")
 local lp         = Players.LocalPlayer
 
 local CFG = {
-    name = "AG_HAMID HUB", ver = "v1.6 RGB",
+    name = "AG_HAMID HUB", ver = "v1.6 BLACK",
     owner = "AG_HAMID", dev = "samrajyah", gang = "AG gang",
-    pink  = Color3.fromRGB(150, 40, 255),
-    cyan  = Color3.fromRGB(0, 220, 255),
-    lilac = Color3.fromRGB(190, 90, 255),
-    base  = Color3.fromRGB(8, 10, 18),
-    panel = Color3.fromRGB(17, 20, 32),
-    btn   = Color3.fromRGB(24, 28, 44),
-    btnHi = Color3.fromRGB(38, 44, 68),
+    pink  = Color3.fromRGB(205, 205, 205),
+    cyan  = Color3.fromRGB(165, 165, 165),
+    lilac = Color3.fromRGB(125, 125, 125),
+    base  = Color3.fromRGB(5, 5, 5),
+    panel = Color3.fromRGB(15, 15, 15),
+    btn   = Color3.fromRGB(25, 25, 25),
+    btnHi = Color3.fromRGB(42, 42, 42),
 }
 
 local INTRO = "script by AG_HAMID x dev @@@@@@ samrajyah he hamara, asan nhi wazood mitana @@@@@ -"
@@ -118,7 +118,7 @@ corner(shadow, 18)
 win.ZIndex = 1
 
 local head = new("Frame", {
-    Size = UDim2.new(1, 0, 0, 46), BackgroundColor3 = CFG.pink, BorderSizePixel = 0, ZIndex = 2,
+    Size = UDim2.new(1, 0, 0, 46), BackgroundColor3 = C(18, 18, 18), BorderSizePixel = 0, ZIndex = 2,
 }, win)
 corner(head, 16)
 grad(head, CFG.pink, CFG.cyan, 25)
@@ -538,44 +538,14 @@ local launcher = new("ImageButton", {
 corner(launcher, 23)
 local launcherStroke = stroke(launcher, CFG.pink, 0.15, 2)
 
---// ---------- RGB neon theme ----------
-local rgbHue = 0
-local function rgbColor(h)
-    return Color3.fromHSV(h % 1, 0.88, 1)
+--// ---------- black monochrome theme ----------
+local headerGradient = head:FindFirstChildOfClass("UIGradient")
+if headerGradient then
+    headerGradient.Color = ColorSequence.new(
+        Color3.fromRGB(12, 12, 12),
+        Color3.fromRGB(48, 48, 48)
+    )
 end
-
-task.spawn(function()
-    while gui.Parent do
-        rgbHue = (rgbHue + 0.004) % 1
-        local col = rgbColor(rgbHue)
-
-        -- Animate every border, including the main window and floating launcher.
-        for _, obj in ipairs(gui:GetDescendants()) do
-            if obj:IsA("UIStroke") then
-                obj.Color = col
-            elseif obj:IsA("TextLabel") and (
-                obj.TextColor3 == CFG.cyan or obj.TextColor3 == CFG.pink
-            ) then
-                obj.TextColor3 = col
-            end
-        end
-
-        -- Keep the header gradient in a shifting RGB spectrum.
-        local headerGradient = head:FindFirstChildOfClass("UIGradient")
-        if headerGradient then
-            local c1 = rgbColor(rgbHue)
-            local c2 = rgbColor(rgbHue + 0.33)
-            local c3 = rgbColor(rgbHue + 0.66)
-            headerGradient.Color = ColorSequence.new({
-                ColorSequenceKeypoint.new(0, c1),
-                ColorSequenceKeypoint.new(0.5, c2),
-                ColorSequenceKeypoint.new(1, c3),
-            })
-        end
-
-        task.wait(0.04)
-    end
-end)
 
 new("UIPadding", {
     PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6),
